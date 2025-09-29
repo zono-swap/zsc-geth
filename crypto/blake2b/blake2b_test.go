@@ -303,7 +303,7 @@ func benchmarkSum(b *testing.B, size int, sse4, avx, avx2 bool) {
 
 	data := make([]byte, size)
 	b.SetBytes(int64(size))
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		Sum512(data)
 	}
 }
@@ -318,7 +318,7 @@ func benchmarkWrite(b *testing.B, size int, sse4, avx, avx2 bool) {
 	data := make([]byte, size)
 	h, _ := New512(nil)
 	b.SetBytes(int64(size))
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		h.Write(data)
 	}
 }

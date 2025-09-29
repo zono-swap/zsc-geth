@@ -213,7 +213,7 @@ func benchTracer(tracerName string, test *callTracerTest, b *testing.B) {
 	b.ReportAllocs()
 
 	evm := vm.NewEVM(context, state.StateDB, test.Genesis.Config, vm.Config{})
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		snap := state.StateDB.Snapshot()
 		tracer, err := tracers.DefaultDirectory.New(tracerName, new(tracers.Context), nil, test.Genesis.Config)
 		if err != nil {

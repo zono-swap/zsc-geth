@@ -65,7 +65,7 @@ func BenchmarkJumpdestAnalysis_1200k(bench *testing.B) {
 	// 1.4 ms
 	code := make([]byte, analysisCodeSize)
 	bench.SetBytes(analysisCodeSize)
-	for bench.Loop() {
+	for i := 0; i < bench.N; i++ {
 		codeBitmap(code)
 	}
 }
@@ -73,7 +73,7 @@ func BenchmarkJumpdestHashing_1200k(bench *testing.B) {
 	// 4 ms
 	code := make([]byte, analysisCodeSize)
 	bench.SetBytes(analysisCodeSize)
-	for bench.Loop() {
+	for i := 0; i < bench.N; i++ {
 		crypto.Keccak256Hash(code)
 	}
 }
@@ -87,7 +87,7 @@ func BenchmarkJumpdestOpAnalysis(bench *testing.B) {
 			code[i] = byte(op)
 		}
 		bits := make(BitVec, len(code)/8+1+4)
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			clear(bits)
 			codeBitmapInternal(code, bits)
 		}

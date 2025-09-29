@@ -187,7 +187,7 @@ func TestCheckRelayIP(t *testing.T) {
 func BenchmarkCheckRelayIP(b *testing.B) {
 	sender := parseIP("23.55.1.242")
 	addr := parseIP("23.55.1.2")
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		CheckRelayIP(sender, addr)
 	}
 }

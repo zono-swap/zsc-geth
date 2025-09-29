@@ -85,7 +85,7 @@ func BenchmarkDeriveSha200(b *testing.B) {
 	var got common.Hash
 	b.Run("std_trie", func(b *testing.B) {
 		b.ReportAllocs()
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			exp = types.DeriveSha(txs, trie.NewEmpty(triedb.NewDatabase(rawdb.NewMemoryDatabase(), nil)))
 		}
 	})
@@ -93,7 +93,7 @@ func BenchmarkDeriveSha200(b *testing.B) {
 	b.Run("stack_trie", func(b *testing.B) {
 		b.ResetTimer()
 		b.ReportAllocs()
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			got = types.DeriveSha(txs, trie.NewStackTrie(nil))
 		}
 	})

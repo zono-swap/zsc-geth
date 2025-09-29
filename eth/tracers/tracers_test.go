@@ -85,7 +85,7 @@ func BenchmarkTransactionTraceV2(b *testing.B) {
 		b.Fatalf("failed to prepare transaction for tracing: %v", err)
 	}
 	b.ReportAllocs()
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		tracer := logger.NewStructLogger(&logger.Config{}).Hooks()
 		tracer.OnTxStart(evm.GetVMContext(), tx, msg.From)
 		evm.Config.Tracer = tracer

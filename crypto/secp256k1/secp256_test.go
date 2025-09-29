@@ -221,7 +221,7 @@ func TestRecoverSanity(t *testing.T) {
 func BenchmarkSign(b *testing.B) {
 	_, seckey := generateKeyPair()
 	msg := csprngEntropy(32)
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		Sign(msg, seckey)
 	}
 }
@@ -230,7 +230,7 @@ func BenchmarkRecover(b *testing.B) {
 	msg := csprngEntropy(32)
 	_, seckey := generateKeyPair()
 	sig, _ := Sign(msg, seckey)
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		RecoverPubkey(msg, sig)
 	}
 }

@@ -130,8 +130,7 @@ func TestJSONHandler(t *testing.T) {
 
 func BenchmarkTraceLogging(b *testing.B) {
 	SetDefault(NewLogger(NewTerminalHandler(io.Discard, true)))
-	i := 0
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		Trace("a message", "v", i)
 		i++
 	}
@@ -160,8 +159,7 @@ func benchmarkLogger(b *testing.B, l Logger) {
 		err    = errors.New("oh nooes it's crap")
 	)
 	b.ReportAllocs()
-	i := 0
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		l.Info("This is a message",
 			"foo", int16(i),
 			"bytes", bb,
@@ -222,18 +220,18 @@ const termTimeFormat = "01-02|15:04:05.000"
 func BenchmarkAppendFormat(b *testing.B) {
 	var now = time.Now()
 	b.Run("fmt time.Format", func(b *testing.B) {
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			fmt.Fprintf(io.Discard, "%s", now.Format(termTimeFormat))
 		}
 	})
 	b.Run("time.AppendFormat", func(b *testing.B) {
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			now.AppendFormat(nil, termTimeFormat)
 		}
 	})
 	var buf = new(bytes.Buffer)
 	b.Run("time.Custom", func(b *testing.B) {
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			writeTimeTermFormat(buf, now)
 			buf.Reset()
 		}

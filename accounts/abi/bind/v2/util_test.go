@@ -106,11 +106,11 @@ func TestWaitDeployedCornerCases(t *testing.T) {
 				crypto.PubkeyToAddress(testKey.PublicKey): {Balance: big.NewInt(10000000000000000)},
 			},
 		)
-		head, _     = backend.Client().HeaderByNumber(t.Context(), nil) // Should be child's, good enough
+		head, _     = backend.Client().HeaderByNumber(context.Background(), nil) // Should be child's, good enough
 		gasPrice    = new(big.Int).Add(head.BaseFee, big.NewInt(1))
 		signer      = types.LatestSigner(params.AllDevChainProtocolChanges)
 		code        = common.FromHex("6060604052600a8060106000396000f360606040526008565b00")
-		ctx, cancel = context.WithCancel(t.Context())
+		ctx, cancel = context.WithCancel(context.Background())
 	)
 	defer backend.Close()
 

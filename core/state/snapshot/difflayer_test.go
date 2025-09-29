@@ -229,7 +229,7 @@ func BenchmarkSearch(b *testing.B) {
 		layer = fill(layer)
 	}
 	key := crypto.Keccak256Hash([]byte{0x13, 0x38})
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		layer.AccountRLP(key)
 	}
 }
@@ -268,7 +268,7 @@ func BenchmarkSearchSlot(b *testing.B) {
 	for i := 0; i < 128; i++ {
 		layer = fill(layer)
 	}
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		layer.Storage(accountKey, storageKey)
 	}
 }
@@ -298,7 +298,7 @@ func BenchmarkFlatten(b *testing.B) {
 		}
 		return newDiffLayer(parent, common.Hash{}, accounts, storage)
 	}
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		var layer snapshot
 		layer = emptyLayer()
 		for i := 1; i < 128; i++ {
@@ -348,7 +348,7 @@ func BenchmarkJournal(b *testing.B) {
 	for i := 1; i < 128; i++ {
 		layer = fill(layer)
 	}
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		layer.Journal(new(bytes.Buffer))
 	}
 }

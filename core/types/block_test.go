@@ -264,7 +264,7 @@ var benchBuffer = bytes.NewBuffer(make([]byte, 0, 32000))
 func BenchmarkEncodeBlock(b *testing.B) {
 	block := makeBenchBlock()
 
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		benchBuffer.Reset()
 		if err := rlp.Encode(benchBuffer, block); err != nil {
 			b.Fatal(err)

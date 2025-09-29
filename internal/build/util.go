@@ -22,6 +22,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"iter"
 	"log"
 	"os"
 	"os/exec"
@@ -224,11 +225,30 @@ func FindMainPackages(tc *GoToolchain, pattern string) []string {
 		log.Fatal("go list failed:", err)
 	}
 	var result []string
-	for l := range bytes.Lines(output) {
+	for l := range bytesLines(output) {
 		l = bytes.TrimSpace(l)
 		if len(l) > 0 {
 			result = append(result, string(l))
 		}
 	}
 	return result
+}
+
+// bytesLines is equivalent to bytes.Lines in go1.24. We paste it here so we can continue using
+// go1.23 in go.mod.
+func bytesLines(s []byte) iter.Seq[[]byte] {
+	return func(yield func([]byte) bool) {
+		for len(s) > 0 {
+			var line []byte
+			if i := bytes.IndexByte(s, '\n'); i >= 0 {
+				line, s = s[:i+1], s[i+1:]
+			} else {
+				line, s = s, nil
+			}
+			if !yield(line[:len(line):len(line)]) {
+				return
+			}
+		}
+		return
+	}
 }

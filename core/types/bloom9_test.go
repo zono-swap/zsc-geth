@@ -78,7 +78,7 @@ func TestBloomExtensively(t *testing.T) {
 
 func BenchmarkBloom9(b *testing.B) {
 	test := []byte("testestestest")
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		Bloom9(test)
 	}
 }
@@ -86,7 +86,7 @@ func BenchmarkBloom9(b *testing.B) {
 func BenchmarkBloom9Lookup(b *testing.B) {
 	toTest := []byte("testtest")
 	bloom := new(Bloom)
-	for b.Loop() {
+	for i := 0; i < b.N; i++ {
 		bloom.Test(toTest)
 	}
 }
@@ -128,7 +128,7 @@ func BenchmarkCreateBloom(b *testing.B) {
 	}
 	b.Run("small-createbloom", func(b *testing.B) {
 		b.ReportAllocs()
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			for _, receipt := range rSmall {
 				receipt.Bloom = CreateBloom(receipt)
 			}
@@ -144,7 +144,7 @@ func BenchmarkCreateBloom(b *testing.B) {
 	})
 	b.Run("large-createbloom", func(b *testing.B) {
 		b.ReportAllocs()
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			for _, receipt := range rLarge {
 				receipt.Bloom = CreateBloom(receipt)
 			}
@@ -165,7 +165,7 @@ func BenchmarkCreateBloom(b *testing.B) {
 		b.ReportAllocs()
 
 		var bl Bloom
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			bl = MergeBloom(rSmall)
 		}
 
@@ -182,7 +182,7 @@ func BenchmarkCreateBloom(b *testing.B) {
 		b.ReportAllocs()
 
 		var bl Bloom
-		for b.Loop() {
+		for i := 0; i < b.N; i++ {
 			bl = MergeBloom(rLarge)
 		}
 
